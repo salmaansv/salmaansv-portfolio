@@ -7,21 +7,11 @@ const ScrollToTop = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrolled = window.scrollY;
-      setIsVisible(scrolled > 300);
+      setIsVisible(window.scrollY > 300);
     };
 
     window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handler);
-  }, []);
-
-  // Fixed handler name in return cleanup
-  useEffect(() => {
-    const handler = () => {
-      setIsVisible(window.scrollY > 300);
-    };
-    window.addEventListener("scroll", handler);
-    return () => window.removeEventListener("scroll", handler);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const scrollToTop = () => {

@@ -1,5 +1,5 @@
 import { useState, FormEvent } from "react";
-import { Mail, Linkedin, Github, Send, MessageSquare, Clock } from "lucide-react";
+import { Mail, Linkedin, Github, Send, MessageSquare, Clock, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -16,7 +16,7 @@ const socials = [
 const info = [
   { icon: MessageSquare, text: "Available for freelance" },
   { icon: Clock, text: "Typically replies within 24h" },
-  { icon: CheckCircle2, text: "Open to collaborations" },
+  { icon: CheckCircle, text: "Open to collaborations" },
 ];
 
 const ContactSection = () => {
@@ -47,7 +47,7 @@ const ContactSection = () => {
         <div className="mt-12 grid md:grid-cols-2 gap-12">
           <ScrollReveal delay={0.1}>
             <p className="text-muted-foreground text-lg leading-relaxed">
-              Have a project in mind? I'd love to hear about it. Drop me a message 
+              Have a project in mind? I'd love to hear about it. Drop me a message
               and I'll get back to you as soon as possible.
             </p>
 
@@ -69,7 +69,7 @@ const ContactSection = () => {
 
             <div className="mt-8 flex flex-col gap-4">
               {socials.map((s) => (
-                <div 
+                <div
                   key={s.label}
                   className="flex items-center justify-between group"
                 >
@@ -92,7 +92,7 @@ const ContactSection = () => {
                       <span className="text-xs text-muted-foreground group-hover:text-foreground/70 transition-colors uppercase tracking-widest">{s.detail}</span>
                     </div>
                   </motion.a>
-                  
+
                   {/* Copy button removed */}
                 </div>
               ))}
