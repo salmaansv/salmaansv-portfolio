@@ -8,8 +8,8 @@ import { motion } from "framer-motion";
 import ScrollReveal from "./ScrollReveal";
 
 const socials = [
-  { icon: Mail, label: "Email", href: "mailto:salmaansv@example.com", detail: "salmaansv@example.com" },
-  { icon: Linkedin, label: "LinkedIn", href: "https://linkedin.com/in/salmaansv", detail: "in/salmaansv" },
+  { icon: Mail, label: "Email", href: "mailto:almaansv911@gmail.com.com", detail: "salmaansv911@gmail.com.com" },
+  { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/salmaan-sv-630bba263/", detail: "in/salmaansv" },
   { icon: Github, label: "GitHub", href: "https://github.com/salmaansv", detail: "github.com/salmaansv" },
 ];
 
@@ -89,7 +89,7 @@ const ContactSection = () => {
                     </motion.div>
                     <div>
                       <span className="text-sm font-semibold block">{s.label}</span>
-                      <span className="text-xs text-muted-foreground group-hover:text-foreground/70 transition-colors uppercase tracking-widest">{s.detail}</span>
+                      <span className="text-xs text-muted-foreground group-hover:text-foreground/70 transition-colors  tracking-widest">{s.detail}</span>
                     </div>
                   </motion.a>
 

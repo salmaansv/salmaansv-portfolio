@@ -3,8 +3,8 @@ import { motion } from "framer-motion";
 
 const socials = [
   { icon: Github, href: "https://github.com/salmaansv", label: "GitHub" },
-  { icon: Linkedin, href: "https://linkedin.com/in/salmaansv", label: "LinkedIn" },
-  { icon: Mail, href: "mailto:salmaansv@example.com", label: "Email" },
+  { icon: Linkedin, href: "https://www.linkedin.com/in/salmaan-sv-630bba263/", label: "LinkedIn" },
+  { icon: Mail, href: "mailto:almaansv911@gmail.com.com", label: "Email" },
 ];
 
 const FooterSection = () => {

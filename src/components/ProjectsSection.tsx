@@ -1,6 +1,6 @@
 import { 
-  ExternalLink, Github, Truck, ShoppingCart, 
-  Film, BookOpen, ArrowUpRight
+  Truck, ShoppingCart, 
+  Film, BookOpen
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useRef } from "react";
@@ -52,20 +52,6 @@ const projects = [
 ];
 
 const ProjectCard = ({ project, index }: { project: any, index: number }) => {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const [rotate, setRotate] = useState({ x: 0, y: 0 });
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!cardRef.current) return;
-    const { left, top, width, height } = cardRef.current.getBoundingClientRect();
-    const x = (e.clientY - top - height / 2) / 15;
-    const y = -(e.clientX - left - width / 2) / 15;
-    setRotate({ x, y });
-  };
-
-  const handleMouseLeave = () => {
-    setRotate({ x: 0, y: 0 });
-  };
 
   return (
     <motion.div
@@ -76,14 +62,9 @@ const ProjectCard = ({ project, index }: { project: any, index: number }) => {
       transition={{ duration: 0.4, delay: index * 0.1 }}
     >
       <motion.div
-        ref={cardRef}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        animate={{ rotateX: rotate.x, rotateY: rotate.y }}
-        className="glass-card rounded-2xl p-6 md:p-8 h-full flex flex-col group hover:border-primary/50 transition-colors duration-500 perspective-1000"
-        style={{ transformStyle: "preserve-3d" }}
+        className="glass-card rounded-2xl p-6 md:p-8 h-full flex flex-col group hover:border-primary/50 transition-colors duration-500"
       >
-        <div style={{ transform: "translateZ(50px)" }} className="relative z-10">
+        <div className="relative z-10">
           <div className="flex items-start justify-between mb-6">
             <motion.div
               whileHover={{ rotate: [0, -10, 10, 0], scale: 1.1 }}
@@ -92,22 +73,6 @@ const ProjectCard = ({ project, index }: { project: any, index: number }) => {
             >
               <project.icon className="h-7 w-7 text-primary group-hover:text-primary-foreground transition-colors" />
             </motion.div>
-            <div className="flex gap-3">
-              <motion.a
-                href={project.github}
-                whileHover={{ scale: 1.2, y: -2 }}
-                className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-muted-foreground hover:text-primary transition-all duration-300"
-              >
-                <Github className="h-5 w-5" />
-              </motion.a>
-              <motion.a
-                href={project.live}
-                whileHover={{ scale: 1.2, y: -2 }}
-                className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-muted-foreground hover:text-primary transition-all duration-300"
-              >
-                <ExternalLink className="h-5 w-5" />
-              </motion.a>
-            </div>
           </div>
 
           <span className="text-[10px] font-mono text-primary uppercase tracking-[0.2em] mb-2 block">
